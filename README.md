@@ -102,8 +102,7 @@ Open http://localhost:3000.
 
 ## Screenshots
 
-
-![Home](<Screenshot (445).png>)
+![Home](screenshots/home.png)
 ![Library](screenshots/library.png)
 ![Summary](screenshots/summary.png)
 ![Quiz](screenshots/quiz.png)
