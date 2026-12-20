@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 📄 PaperPilot: AI Research Assistant
 
-## Getting Started
+PaperPilot helps students understand research papers. Upload a PDF and get
+summaries, simple explanations of difficult terms, exam-style quizzes and
+revision notes.
 
-First, run the development server:
+**Live demo:** https://paperpilot-drab.vercel.app
+**GitHub:** https://github.com/shamminnn22-pixel/paperpilot
+
+## Problem
+
+Research papers are long and full of technical language. Students waste time
+decoding them instead of learning from them.
+
+## Target users
+
+Undergraduate and postgraduate students, and anyone reading papers for the
+first time.
+
+## Features
+
+- Upload and manage PDF papers (add, rename, search, delete)
+- AI summary: problem, method, key results and limitations
+- AI term explainer: ask about any difficult term, explained as the paper uses it
+- AI quiz generator: exam-style questions with answers
+- AI revision notes in short bullet points
+- Results are saved, so reopening a paper doesn't call the AI again
+- Responsive layout for desktop and mobile
+
+## AI integration
+
+The app uses Google Gemini (`gemini-3.8-flash`) through the `@google/genai`
+SDK. The PDF is sent to Gemini from a Next.js API route
+(`app/api/ai/route.js`) together with a task-specific instruction. The API key
+stays on the server and is never exposed to the browser.
+
+## Tech stack
+
+- Next.js (App Router) and React
+- Tailwind CSS
+- React Context API (`createContext`, Provider, `useContext`)
+- React Hooks (`useState`, `useEffect`)
+- IndexedDB via `idb-keyval` for storing papers in the browser
+- Fetch API for REST calls to the internal `/api/ai` endpoint
+- Google Gemini API
+- Deployed on Vercel
+
+## Project structure
+
+```
+app/
+  api/ai/route.js        AI endpoint
+  library/page.js        paper library
+  paper/[id]/page.js     paper page (wrapper)
+components/              Navbar, UploadForm, PaperCard, PaperView
+context/PaperContext.js  shared state and CRUD functions
+```
+
+## Concepts used
+
+| Requirement | Where |
+|---|---|
+| Components, props, destructuring | `PaperCard`, `UploadForm`, `PaperView` |
+| Conditional and list rendering | library grid, tabs, result box |
+| Routing | `/`, `/library`, `/paper/[id]` |
+| Hooks and event handling | all client components |
+| Controlled forms and validation | `UploadForm`, term input |
+| Context API | `PaperContext` |
+| Tailwind, Flexbox, Grid, responsive | all pages |
+| REST API, loading and error states | `PaperView` and `/api/ai` |
+| CRUD | add, view, rename and delete papers |
+
+## Run locally
+
+```bash
+git clone https://github.com/shamminnn22-pixel/paperpilot.git
+cd paperpilot
+npm install
+```
+
+Create a file named `.env.local` in the project root:
+
+```
+GEMINI_API_KEY=your_key_here
+```
+
+Then run:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Notes and limitations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- PDFs must be under 4 MB.
+- Papers are stored in your own browser, not on a server.
+- Very long PDFs can take a while to process.
+- Uploaded PDFs are sent to the Gemini API. Under the free tier, Google may use
+  submitted content to improve its products, so avoid confidential documents.
 
-## Learn More
+## Screenshots
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+![Home](<Screenshot (445).png>)
+![Library](screenshots/library.png)
+![Summary](screenshots/summary.png)
+![Quiz](screenshots/quiz.png)
+![Mobile](screenshots/mobile.png)
