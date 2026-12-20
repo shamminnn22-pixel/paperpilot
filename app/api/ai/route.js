@@ -1,18 +1,18 @@
 import { GoogleGenAI } from "@google/genai";
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const prompts = {
   summary: () =>
-    "Summarize this research paper for a student. Use these headings: Problem, Method, Key Results, Limitations. Keep it clear and simple.",
+    "Summarize this research paper for a student in under 300 words. Use these headings: Problem, Method, Key Results, Limitations.",
   explain: (term) =>
-    `Explain the term "${term}" in simple words, as it is used in this paper. Then give one easy real-world example.`,
+    `Explain the term "${term}" in simple words, as used in this paper, in under 120 words. Then give one short real-world example.`,
   quiz: () =>
-    "Write 5 exam-style questions about this paper, from easy to hard. Put all the answers in a section called Answers at the end.",
+    "Write 5 exam-style questions about this paper, from easy to hard. Put short answers in a section called Answers at the end.",
   notes: () =>
-    "Write concise revision notes for this paper as bullet points, grouped under short headings.",
+    "Write concise revision notes for this paper as bullet points under short headings, in under 250 words.",
 };
 
 export async function POST(req) {
